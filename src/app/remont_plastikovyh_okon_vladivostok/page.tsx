@@ -6,7 +6,7 @@ import { COMPANY_INFO } from "@/data/company_info";
 
 const pageData = PAGES_DATA["remont_plastikovyh_okon_vladivostok"];
 const CANONICAL = `${COMPANY_INFO.domain}/remont-plastikovyh-okon/`;
-const TITLE = "Ремонт пластиковых окон — вызов мастера | Окна Центр";
+const TITLE = "Ремонт пластиковых окон — вызов мастера";
 const DESCRIPTION =
   "Ремонт пластиковых окон: регулировка окон, замена стеклопакетов, уплотнителей, ручек и ремонт фурнитуры. Работаем с 2004 года, гарантия по договору. Вызов мастера: 8 (423) 2-725-725.";
 
