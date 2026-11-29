@@ -316,7 +316,7 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
                   onClick={() => openMeasurementModal(page.h1)}
                   className="px-5 py-3 rounded-xl bg-slate-950 hover:bg-cyan-600 text-white font-bold text-xs uppercase tracking-wide transition-all shadow-md shadow-slate-900/10 hover:shadow-cyan-600/20 flex items-center gap-2 cursor-pointer"
                 >
-                  <span>{isRepair ? "Вызвать мастера на осмотр" : "Вызвать мастера на замер"}</span>
+                  <span>{page.heroCtaLabel ?? (isRepair ? "Вызвать мастера на осмотр" : "Вызвать мастера на замер")}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

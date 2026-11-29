@@ -25,6 +25,8 @@ export interface PageDefinition {
   badge: string;
   priceLabel?: string;
   priceFrom: string;
+  /** Текст главной кнопки первого экрана, если он отличается от «Вызвать мастера на замер» */
+  heroCtaLabel?: string;
   verifiedFacts: string[];
   sections: SectionData[];
   faq: { question: string; answer: string }[];
@@ -49,6 +51,8 @@ export const PAGES_DATA: Record<string, PageDefinition> = {
     heroImage: "/images/bento/bento-rehau-windows.jpg",
     badge: "Заводское качество · С 2004 года",
     priceFrom: "от 14 000 ₽",
+    // Страница продажи готовых окон с доставкой по ДФО: сюда ведёт реклама на Сахалин, Камчатку, Магадан
+    heroCtaLabel: "Заказать окна с доставкой",
     verifiedFacts: ["С 2004 года на рынке", "Профили Rehau, KBE, Funke", "Доставка от 1 шт. по ДФО", "Договор и гарантия"],
     sections: [
       {
