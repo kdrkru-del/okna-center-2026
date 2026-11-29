@@ -30,6 +30,7 @@ import BalconyStepsSequence from "@/components/specialized/BalconyStepsSequence"
 import WindowTypesShowcase from "@/components/specialized/WindowTypesShowcase";
 import CompanyTimeline from "@/components/specialized/CompanyTimeline";
 import { asset } from "@/lib/assetPath";
+import { isSalesPath } from "@/lib/salesPaths";
 import { REPAIR_PRICE_ROWS, REPAIR_PRICE_FALLBACK } from "@/data/repair_landing";
 
 // Gallery image mapping by variant
@@ -103,6 +104,8 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
 
   // Prices relevant for this specific page
   const isRepair = page.variant === "repair";
+  // Страница продажи готовых окон с доставкой: без замера и выезда мастера
+  const isSales = !isRepair && isSalesPath("/" + page.slug);
   let pagePrices = getPricesBySourcePage(page.slug);
   if (isRepair) {
     // Ремонт: показываем только подтверждённые цены (см. src/data/repair_landing.ts)
@@ -373,9 +376,9 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[10px] uppercase font-bold text-slate-500 block tracking-wide">Статус:</span>
-                      <span className="text-xs font-semibold text-slate-900">{isRepair ? "Выезд мастера по заявке" : "Выезд инженера бесплатно"}</span>
+                      <span className="text-xs font-semibold text-slate-900">{isRepair ? "Выезд мастера по заявке" : isSales ? "Продажа готовых окон" : "Выезд инженера бесплатно"}</span>
                     </div>
-                    <span className="text-xs text-cyan-700 font-bold">Приморский край</span>
+                    <span className="text-xs text-cyan-700 font-bold">{isSales ? "Приморье и ДФО" : "Приморский край"}</span>
                   </div>
                 </div>
               </div>
@@ -389,7 +392,7 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {page.variant === "windows" && (
           <div className="space-y-12">
-            <WindowTypesShowcase />
+            <WindowTypesShowcase ctaLabel={isSales ? "Заказать окно" : undefined} />
             {page.slug.includes("ustanovka") || page.slug.includes("zamena") ? (
               <InstallationDiagram />
             ) : null}
@@ -543,7 +546,9 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
               <p className="text-slate-600 text-xs sm:text-sm mt-1">
                 {isRepair
                   ? "Стоимость зависит от вида неисправности и объёма работ. Мастер называет итоговую сумму до начала ремонта."
-                  : "Цены являются ориентировочными. Точная стоимость рассчитывается инженером на бесплатном замере с учетом конфигурации и параметров проема."}
+                  : isSales
+                    ? "Цены являются ориентировочными. Точную стоимость менеджер рассчитает по вашим размерам."
+                    : "Цены являются ориентировочными. Точная стоимость рассчитывается инженером на бесплатном замере с учетом конфигурации и параметров проема."}
               </p>
             </div>
 
@@ -714,13 +719,15 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 font-heading">
-              {isRepair ? "Вызовите мастера на осмотр" : "Закажите точный расчет и бесплатный замер"}
+              {isRepair ? "Вызовите мастера на осмотр" : isSales ? "Закажите окна с доставкой" : "Закажите точный расчет и бесплатный замер"}
             </h2>
 
             <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto font-light">
               {isRepair
                 ? "Оставьте заявку — согласуем время визита мастера, устраним продувания, заменим уплотнители и фурнитуру с гарантией по договору."
-                : "Мастер бесплатно приедет в любой район Владивостока и Приморья с образцами профилей Rehau, KBE и Funke, снимет размеры и назовёт окончательную смету без скрытых доплат."}
+                : isSales
+                  ? "Оставьте заявку — менеджер рассчитает стоимость окон по вашим размерам и доставит их по Приморью и Дальнему Востоку."
+                  : "Мастер бесплатно приедет в любой район Владивостока и Приморья с образцами профилей Rehau, KBE и Funke, снимет размеры и назовёт окончательную смету без скрытых доплат."}
             </p>
           </div>
 
@@ -728,7 +735,13 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
             <SimpleMeasurementForm
               initialService={page.h1}
               source={`service_page_bottom_${page.slug}`}
-              variant={isRepair ? "repair" : "measurement"}
+              variant={isRepair ? "repair" : isSales ? "sales" : "measurement"}
+              {...(isSales
+                ? {
+                    title: "Заявка на покупку окон",
+                    subtitle: "Укажите номер телефона — менеджер перезвонит и рассчитает стоимость окон с доставкой",
+                  }
+                : {})}
             />
           </div>
 

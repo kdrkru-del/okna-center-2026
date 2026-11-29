@@ -9,18 +9,24 @@ import { formatRussianPhone, validateRussianPhone } from "@/lib/phoneMask";
 import { isRepairPath } from "@/lib/repairPaths";
 import { usePathname } from "next/navigation";
 import { CITIES_LIST, detectInitialCity, saveSelectedCity, SupportedCity } from "@/lib/cityDetector";
+import { isSalesPath, SALES_CITIES } from "@/lib/salesPaths";
 
 export default function QuickLeadModal() {
   const { isOpen, serviceTitle, closeMeasurementModal } = useMeasurementModal();
   const pathname = usePathname();
   const isRepair = isRepairPath(pathname);
+  // Страница продажи готовых окон: форма про покупку, без замера
+  const isSales = !isRepair && isSalesPath(pathname);
   const effectiveTitle = isRepair
     ? "Вызов мастера по ремонту окон"
-    : serviceTitle || "Вызов мастера на замер";
+    : isSales
+      ? "Заказ окон с доставкой"
+      : serviceTitle || "Вызов мастера на замер";
+  const cityOptions: readonly string[] = isSales ? SALES_CITIES : CITIES_LIST;
 
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [city, setCity] = useState<SupportedCity>("Владивосток");
+  const [city, setCity] = useState<string>("Владивосток");
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(false); // 152-FZ: Starts strictly false
   const [loading, setLoading] = useState(false);
@@ -36,7 +42,8 @@ export default function QuickLeadModal() {
       setPhone("");
       setName("");
       // Smart detection of city based on campaign UTM, session or page
-      setCity(detectInitialCity());
+      const detected = detectInitialCity();
+      setCity(isSales && !(SALES_CITIES as readonly string[]).includes(detected) ? "Другой город" : detected);
     } else {
       document.body.style.overflow = "";
     }
@@ -57,9 +64,9 @@ export default function QuickLeadModal() {
 
   if (!isOpen) return null;
 
-  const handleCityChange = (newCity: SupportedCity) => {
+  const handleCityChange = (newCity: string) => {
     setCity(newCity);
-    saveSelectedCity(newCity);
+    if ((CITIES_LIST as readonly string[]).includes(newCity)) saveSelectedCity(newCity as SupportedCity);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -87,8 +94,10 @@ export default function QuickLeadModal() {
         service: effectiveTitle,
         comment: isRepair
           ? `Заявка через модальное окно ремонта (${city}): ${effectiveTitle}`
-          : `Заявка через модальное окно замера (${city}): ${effectiveTitle}`,
-        source: isRepair ? "modal_repair" : "modal_measurement",
+          : isSales
+            ? `Заявка на покупку окон (${city}): ${effectiveTitle}`
+            : `Заявка через модальное окно замера (${city}): ${effectiveTitle}`,
+        source: isRepair ? "modal_repair" : isSales ? "modal_sales" : "modal_measurement",
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
         website,
       });
@@ -137,7 +146,10 @@ export default function QuickLeadModal() {
 
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
               Спасибо{name ? `, ${name}` : ""}! Мы свяжемся с вами по номеру{" "}
-              <span className="text-cyan-700 font-mono font-bold">{phone}</span>, уточним детали и согласуем удобное время в г. {city}.
+              <span className="text-cyan-700 font-mono font-bold">{phone}</span>
+              {isSales
+                ? `, рассчитаем стоимость окон и доставку (${city}).`
+                : `, уточним детали и согласуем удобное время в г. ${city}.`}
             </p>
 
             <button
@@ -157,7 +169,9 @@ export default function QuickLeadModal() {
                 {effectiveTitle}
               </h2>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Укажите номер телефона — мы перезвоним, уточним детали и согласуем удобное время
+                {isSales
+                  ? "Укажите номер телефона — менеджер перезвонит и рассчитает стоимость окон с доставкой"
+                  : "Укажите номер телефона — мы перезвоним, уточним детали и согласуем удобное время"}
               </p>
             </div>
 
@@ -186,10 +200,10 @@ export default function QuickLeadModal() {
                 </label>
                 <select
                   value={city}
-                  onChange={(e) => handleCityChange(e.target.value as SupportedCity)}
+                  onChange={(e) => handleCityChange(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-cyan-600 focus:ring-1 focus:ring-cyan-500/20 outline-none transition-all cursor-pointer font-medium"
                 >
-                  {CITIES_LIST.map((c) => (
+                  {cityOptions.map((c) => (
                     <option key={c} value={c}>
                       {c}
                     </option>
@@ -254,11 +268,11 @@ export default function QuickLeadModal() {
                 disabled={loading || !consent}
                 className="w-full py-3.5 px-6 bg-slate-950 hover:bg-cyan-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-slate-900/10 hover:shadow-cyan-600/20 cursor-pointer"
               >
-                {loading ? "Отправка..." : isRepair ? "Вызвать мастера" : "Вызвать мастера на замер"}
+                {loading ? "Отправка..." : isRepair ? "Вызвать мастера" : isSales ? "Заказать окна" : "Вызвать мастера на замер"}
               </button>
 
               <p className="text-[10px] text-slate-400 text-center leading-relaxed">
-                ООО «Окна-Центр» (ИНН 2543168553) · Согласование времени и выезд мастера
+                ООО «Окна-Центр» (ИНН 2543168553) · {isSales ? "Продажа и доставка окон по Приморью и ДФО" : "Согласование времени и выезд мастера"}
               </p>
             </form>
           </div>

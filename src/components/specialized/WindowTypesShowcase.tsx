@@ -80,7 +80,7 @@ const WINDOW_TYPES: WindowTypeItem[] = [
   }
 ];
 
-export default function WindowTypesShowcase() {
+export default function WindowTypesShowcase({ ctaLabel }: { ctaLabel?: string } = {}) {
   const [selectedId, setSelectedId] = useState<string>("win-2");
   const current = WINDOW_TYPES.find((w) => w.id === selectedId) || WINDOW_TYPES[1];
 
@@ -182,7 +182,7 @@ export default function WindowTypesShowcase() {
               href="/zaiavka_na_uslughi_kompanii_oknatsientr"
               className="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-cyan-600 text-white font-bold text-xs uppercase tracking-wide transition-colors inline-flex items-center gap-2 shadow-sm"
             >
-              <span>Записаться на замер</span>
+              <span>{ctaLabel ?? "Записаться на замер"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

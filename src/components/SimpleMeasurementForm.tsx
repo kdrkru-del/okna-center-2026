@@ -6,6 +6,7 @@ import { CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
 import { submitLead } from "@/lib/submitLead";
 import { formatRussianPhone, validateRussianPhone } from "@/lib/phoneMask";
 import { CITIES_LIST, detectInitialCity, saveSelectedCity, SupportedCity } from "@/lib/cityDetector";
+import { SALES_CITIES } from "@/lib/salesPaths";
 
 interface SimpleMeasurementFormProps {
   title?: string;
@@ -25,9 +26,12 @@ export default function SimpleMeasurementForm({
   source = "simple_measurement_form",
 }: SimpleMeasurementFormProps) {
   const effectiveServiceName = initialService || serviceName || "Выезд мастера на замер";
+  // variant="sales": форма покупки готовых окон (страница продажи с доставкой по ДФО)
+  const isSales = variant === "sales";
+  const cityOptions: readonly string[] = isSales ? SALES_CITIES : CITIES_LIST;
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [city, setCity] = useState<SupportedCity>("Владивосток");
+  const [city, setCity] = useState<string>("Владивосток");
   const [comment, setComment] = useState("");
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(false); // 152-FZ: Starts strictly false
@@ -36,12 +40,13 @@ export default function SimpleMeasurementForm({
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setCity(detectInitialCity());
-  }, []);
+    const detected = detectInitialCity();
+    setCity(isSales && !(SALES_CITIES as readonly string[]).includes(detected) ? "Другой город" : detected);
+  }, [isSales]);
 
-  const handleCityChange = (newCity: SupportedCity) => {
+  const handleCityChange = (newCity: string) => {
     setCity(newCity);
-    saveSelectedCity(newCity);
+    if ((CITIES_LIST as readonly string[]).includes(newCity)) saveSelectedCity(newCity as SupportedCity);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -104,7 +109,10 @@ export default function SimpleMeasurementForm({
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto">
             Спасибо{name ? `, ${name}` : ""}! Мы свяжемся с вами по номеру{" "}
-            <span className="text-cyan-700 font-mono font-bold">{phone}</span>, уточним детали и согласуем удобное время замера в г. {city}.
+            <span className="text-cyan-700 font-mono font-bold">{phone}</span>
+            {isSales
+              ? `, рассчитаем стоимость окон и доставку (${city}).`
+              : `, уточним детали и согласуем удобное время замера в г. ${city}.`}
           </p>
 
           <div className="pt-4 flex items-center justify-center gap-2 text-xs text-slate-500 font-medium">
@@ -165,10 +173,10 @@ export default function SimpleMeasurementForm({
                 </label>
                 <select
                   value={city}
-                  onChange={(e) => handleCityChange(e.target.value as SupportedCity)}
+                  onChange={(e) => handleCityChange(e.target.value)}
                   className="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-cyan-600 focus:ring-1 focus:ring-cyan-500/20 outline-none transition-all cursor-pointer font-medium"
                 >
-                  {CITIES_LIST.map((c) => (
+                  {cityOptions.map((c) => (
                     <option key={c} value={c}>
                       {c}
                     </option>
@@ -200,7 +208,7 @@ export default function SimpleMeasurementForm({
                 rows={2}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Например: продувает створку, требуется регулировка"
+                placeholder={isSales ? "Например: 2 окна 1300×1400, доставка в Магадан" : "Например: продувает створку, требуется регулировка"}
                 className="ym-disable-keys w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm focus:bg-white focus:border-cyan-600 focus:ring-1 focus:ring-cyan-500/20 outline-none transition-all resize-none"
               />
             </div>
@@ -254,10 +262,10 @@ export default function SimpleMeasurementForm({
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-[11px] text-slate-500">
               <span className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-                Выезд мастера по согласованию
+                {isSales ? "Продажа и доставка по Приморью и ДФО" : "Выезд мастера по согласованию"}
               </span>
               <span>·</span>
-              <span>Консультация и расчёт сметы</span>
+              <span>{isSales ? "Расчёт стоимости окон" : "Консультация и расчёт сметы"}</span>
             </div>
           </form>
         </div>
