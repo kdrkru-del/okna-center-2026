@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { MapPin, Truck } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company_info";

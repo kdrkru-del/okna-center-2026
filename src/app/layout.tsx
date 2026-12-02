@@ -156,18 +156,9 @@ export default function RootLayout({
       <head>
         <meta name="yandex-verification" content="6433e2f96e236a1b" />
         {isGithubPages && <meta name="robots" content="noindex,nofollow" />}
-        <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-        <meta httpEquiv="Pragma" content="no-cache" />
-        <meta httpEquiv="Expires" content="0" />
         <link rel="icon" href={asset("/favicon.ico")} sizes="any" />
         <link rel="icon" href={asset("/favicon.svg")} type="image/svg+xml" />
         <link rel="apple-touch-icon" href={asset("/apple-icon.png")} />
-        <link
-          rel="preload"
-          as="image"
-          href={asset("/images/hero/hero-apartment-window-interior.jpg")}
-          fetchPriority="high"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

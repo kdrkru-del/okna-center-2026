@@ -77,11 +77,11 @@ export const KEY_OBJECTS: GalleryItem[] = [
   },
   {
     id: "kaplunova-10",
-    src: "/images/portfolio/key-objects/kaplunova-10.png",
+    src: "/images/portfolio/key-objects/kaplunova-10.webp",
     photos: [
-      "/images/portfolio/key-objects/kaplunova-10.png",
-      "/images/portfolio/key-objects/kaplunova-10-2.png",
-      "/images/portfolio/key-objects/kaplunova-10-3.png",
+      "/images/portfolio/key-objects/kaplunova-10.webp",
+      "/images/portfolio/key-objects/kaplunova-10-2.webp",
+      "/images/portfolio/key-objects/kaplunova-10-3.webp",
     ],
     title: "Каплунова, 10. Многоквартирный жилой дом, 24 этажа",
     shortTitle: "ЖД на ул. Каплунова, 10 (24 этажа)",
@@ -104,8 +104,8 @@ export const KEY_OBJECTS: GalleryItem[] = [
   },
   {
     id: "kashtanovy-dvor",
-    src: "/images/portfolio/key-objects/kashtanovy-dvor.png",
-    photos: ["/images/portfolio/key-objects/kashtanovy-dvor.png"],
+    src: "/images/portfolio/key-objects/kashtanovy-dvor.webp",
+    photos: ["/images/portfolio/key-objects/kashtanovy-dvor.webp"],
     title: "ЖК «Каштановый двор» (литер 4). Многоквартирный дом, 25 этажей",
     shortTitle: "ЖК «Каштановый двор» (литер 4)",
     category: "key-objects",
@@ -127,10 +127,10 @@ export const KEY_OBJECTS: GalleryItem[] = [
   },
   {
     id: "ussuriysk-raduzhny",
-    src: "/images/portfolio/key-objects/ussuriysk-raduzhny.png",
+    src: "/images/portfolio/key-objects/ussuriysk-raduzhny.webp",
     photos: [
-      "/images/portfolio/key-objects/ussuriysk-raduzhny.png",
-      "/images/portfolio/key-objects/ussuriysk-raduzhny-2.png",
+      "/images/portfolio/key-objects/ussuriysk-raduzhny.webp",
+      "/images/portfolio/key-objects/ussuriysk-raduzhny-2.webp",
     ],
     title: "ЖК «Радужный». Жилой комплекс в Уссурийске",
     shortTitle: "ЖК «Радужный» (г. Уссурийск)",
@@ -153,11 +153,11 @@ export const KEY_OBJECTS: GalleryItem[] = [
   },
   {
     id: "sergeevka-msd",
-    src: "/images/portfolio/key-objects/sergeevka-msd.png",
+    src: "/images/portfolio/key-objects/sergeevka-msd.webp",
     photos: [
-      "/images/portfolio/key-objects/sergeevka-msd.png",
-      "/images/portfolio/key-objects/sergeevka-msd-2.png",
-      "/images/portfolio/key-objects/sergeevka-msd-3.png",
+      "/images/portfolio/key-objects/sergeevka-msd.webp",
+      "/images/portfolio/key-objects/sergeevka-msd-2.webp",
+      "/images/portfolio/key-objects/sergeevka-msd-3.webp",
     ],
     title: "Остекление казарм 127 мотострелковой дивизии",
     shortTitle: "Казармы 127-й мотострелковой дивизии",
@@ -180,11 +180,11 @@ export const KEY_OBJECTS: GalleryItem[] = [
   },
   {
     id: "lineynaya-20",
-    src: "/images/portfolio/key-objects/lineynaya-20.png",
+    src: "/images/portfolio/key-objects/lineynaya-20.webp",
     photos: [
-      "/images/portfolio/key-objects/lineynaya-20.png",
-      "/images/portfolio/key-objects/lineynaya-20-2.png",
-      "/images/portfolio/key-objects/lineynaya-20-3.png",
+      "/images/portfolio/key-objects/lineynaya-20.webp",
+      "/images/portfolio/key-objects/lineynaya-20-2.webp",
+      "/images/portfolio/key-objects/lineynaya-20-3.webp",
     ],
     title: "Линейная, 20. 4-этажный многоквартирный дом",
     shortTitle: "ЖД на ул. Линейная, 20",
