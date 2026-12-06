@@ -4,6 +4,7 @@ import Image from "next/image";
 import { MapPin, Shield, CheckCircle2, MessageCircle } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company_info";
 import MaxButton from "@/components/MaxButton";
+import FooterCta from "@/components/FooterCta";
 import logoImg from "../../public/images/logo/logo-original.png";
 
 export default function Footer() {
@@ -141,12 +142,7 @@ export default function Footer() {
               </div>
 
               <div className="pt-1">
-                <Link
-                  href="/zaiavka_na_uslughi_kompanii_oknatsientr"
-                  className="inline-block px-4 py-2.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs uppercase font-bold tracking-wide transition-colors shadow-sm"
-                >
-                  Вызвать мастера на замер
-                </Link>
+                <FooterCta />
               </div>
             </div>
           </div>

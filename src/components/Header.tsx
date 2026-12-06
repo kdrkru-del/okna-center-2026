@@ -7,6 +7,8 @@ import { COMPANY_INFO } from "@/data/company_info";
 import { useMeasurementModal } from "@/context/ModalContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MaxButton from "@/components/MaxButton";
+import { usePathname } from "next/navigation";
+import { isSalesPath } from "@/lib/salesPaths";
 
 interface NavSubItem {
   label: string;
@@ -25,6 +27,8 @@ interface NavSection {
 
 export default function Header() {
   const { openMeasurementModal } = useMeasurementModal();
+  // Страница продажи готовых окон: кнопки про покупку, а не про замер
+  const isSales = isSalesPath(usePathname());
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -257,7 +261,7 @@ export default function Header() {
                 onClick={() => openMeasurementModal("Шапка сайта")}
                 className="hidden lg:inline-flex px-3 py-2 2xl:px-4 2xl:py-2.5 bg-slate-950 hover:bg-cyan-700 text-white font-bold rounded-xl text-[11.5px] 2xl:text-xs uppercase tracking-wider shadow-sm hover:shadow-cyan-700/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap cursor-pointer shrink-0"
               >
-                Заявка на замер
+                {isSales ? "Заказать окна" : "Заявка на замер"}
               </button>
 
               {/* Mobile Menu Text Button («Меню» without hamburger 3-lines icon) */}
@@ -352,7 +356,7 @@ export default function Header() {
                   }}
                   className="block w-full text-center py-3.5 rounded-xl bg-slate-950 hover:bg-cyan-600 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md cursor-pointer"
                 >
-                  Вызвать мастера на замер
+                  {isSales ? "Заказать окна с доставкой" : "Вызвать мастера на замер"}
                 </button>
 
                 <div className="grid grid-cols-2 gap-2">
