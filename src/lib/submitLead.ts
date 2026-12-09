@@ -217,25 +217,24 @@ export async function submitLead(payload: LeadPayload): Promise<SubmitLeadResult
     }
     body['Заявок за сегодня с этого адреса'] = String((check.todayCount || 0) + 1);
 
-    // 7. PRIMARY CHANNEL: Lead Gateway (152-ФЗ РФ)
+    // 7. PRIMARY CHANNEL: Lead Gateway (Yandex Cloud Function, 152-ФЗ РФ)
     const leadGatewayUrl =
       process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL &&
       !process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL.includes('localhost')
         ? process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL
-        : '';
+        : 'https://functions.yandexcloud.net/d4eu0m7rri5sbhsmhjfv';
 
     let gwFailureReason: 'timeout' | 'offline_or_error' | null = null;
 
     if (leadGatewayUrl) {
       try {
         const gwController = new AbortController();
-        // 4.5s timeout: adequate for mobile networks without premature false-negative fallback
-        const gwTimeout = setTimeout(() => gwController.abort(), 4500);
+        // 8s timeout: adequate for mobile networks without premature false-negative fallback
+        const gwTimeout = setTimeout(() => gwController.abort(), 8000);
         const gwRes = await fetch(leadGatewayUrl, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'X-Idempotency-Key': leadId,
           },
           body: JSON.stringify({
             project: 'okna',
