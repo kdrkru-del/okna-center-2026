@@ -1,3 +1,3 @@
 :HL["/_next/static/css/72d50dd60538c43e.css","style"]
 :HL["/_next/static/css/c7342e9637125b5f.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"balkon_pod_klyuch_vladivostok","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"DQfcckC4jKswccvK49Xk3"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"balkon_pod_klyuch_vladivostok","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"P6TLOUqXJHFk85GXnTf0F"}
