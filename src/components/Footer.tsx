@@ -5,6 +5,7 @@ import { MapPin, Shield, CheckCircle2, MessageCircle } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company_info";
 import MaxButton from "@/components/MaxButton";
 import FooterCta from "@/components/FooterCta";
+import { SisterFooterLine } from "@/components/SisterSite";
 import logoImg from "../../public/images/logo/logo-original.png";
 
 export default function Footer() {
@@ -148,6 +149,8 @@ export default function Footer() {
           </div>
 
         </div>
+
+        <SisterFooterLine />
 
         {/* Bottom bar with 152-FZ compliance links */}
         <div className="border-t border-slate-200 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">

@@ -301,7 +301,10 @@ export default function YandexMetrika() {
         target.getAttribute('title') ||
         'Ссылка на сайте';
 
-      if (href.startsWith('tel:')) {
+      const sister = target.getAttribute('data-sister-site');
+      if (sister) {
+        reachGoal('click_sister_site', { placement: sister });
+      } else if (href.startsWith('tel:')) {
         reachGoal('click_phone', { href, placement });
       } else if (href.includes('wa.me') || href.includes('whatsapp')) {
         reachGoal('click_whatsapp', { href, placement });

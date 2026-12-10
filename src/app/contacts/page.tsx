@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company_info";
 import LeadForm from "@/components/LeadForm";
+import { CompanyDirections } from "@/components/SisterSite";
 import MaxButton, { MaxIcon } from "@/components/MaxButton";
 
 export const metadata: Metadata = {
@@ -355,6 +356,8 @@ export default function ContactsPage() {
           </div>
         </div>
       </section>
+
+      <CompanyDirections />
 
       {/* Lead Form */}
       <LeadForm />

@@ -31,6 +31,8 @@ import WindowTypesShowcase from "@/components/specialized/WindowTypesShowcase";
 import CompanyTimeline from "@/components/specialized/CompanyTimeline";
 import { asset } from "@/lib/assetPath";
 import { isSalesPath } from "@/lib/salesPaths";
+import { SisterServiceBlock, CompanyDirections } from "@/components/SisterSite";
+import { KOND_BLOCK_SLUGS, DIRECTIONS_SLUGS } from "@/data/sisterSite";
 import { REPAIR_PRICE_ROWS, REPAIR_PRICE_FALLBACK } from "@/data/repair_landing";
 
 // Gallery image mapping by variant
@@ -713,6 +715,9 @@ export default function ServicePageLayout({ page }: { page: PageDefinition }) {
           </div>
         </section>
       )}
+
+      {KOND_BLOCK_SLUGS.includes(page.slug) && <SisterServiceBlock />}
+      {DIRECTIONS_SLUGS.includes(page.slug) && <CompanyDirections />}
 
       {/* FINAL CONVERSION CTA */}
       <section className="py-16 sm:py-20 bg-gradient-to-b from-slate-50 via-white to-slate-100 border-t border-slate-200/80 relative overflow-hidden text-slate-900">
