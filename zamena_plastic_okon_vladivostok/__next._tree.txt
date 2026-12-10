@@ -1,3 +1,3 @@
 :HL["/_next/static/css/72d50dd60538c43e.css","style"]
-:HL["/_next/static/css/1453e3728a3b4fbf.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"zamena_plastic_okon_vladivostok","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"GKLV5daydxeiiNs2oqVuD"}
+:HL["/_next/static/css/c7342e9637125b5f.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"zamena_plastic_okon_vladivostok","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"DQfcckC4jKswccvK49Xk3"}
